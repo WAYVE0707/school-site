@@ -16,11 +16,11 @@ export default function Nav() {
           ))}
         </div>
         <div className="nav-cta">
-          <a className="btn btn-link" href="#">
-            Войти
+          <a className="btn btn-link" href="#events">
+            2 декабря · Анапа
           </a>
-          <a className="btn btn-ghost" href="#courses">
-            Начать учиться
+          <a className="btn btn-ghost" href="tel:+79284183215">
+            Позвонить
           </a>
         </div>
       </div>

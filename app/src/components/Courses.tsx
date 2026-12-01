@@ -4,9 +4,9 @@ export default function Courses() {
   return (
     <section className="wrap" id="courses">
       <div className="sec-head">
-        <span className="mono">Программа</span>
-        <h2>Курсы, которые можно пройти целиком</h2>
-        <p>Каждый курс — законченный путь: от базовых вещей до результата, который можно показать.</p>
+        <span className="mono">Форматы</span>
+        <h2>Как можно присоединиться</h2>
+        <p>Начать проще всего с живой встречи в Анапе — дальше онлайн-практикум или личная работа.</p>
       </div>
       <div className="courses">
         {courses.map((c) => (

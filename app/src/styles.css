@@ -233,5 +233,8 @@ footer{border-top:1px solid var(--border);padding:56px 0 40px;margin-top:84px;ba
 @media(max-width:820px){.foot{grid-template-columns:1fr 1fr}}
 .demo-note{color:#93a2b7}
 
+/* ---------- постер в первом экране ---------- */
+.poster-img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--border);box-shadow:var(--shadow);position:relative;z-index:1}
+
 /* ---------- app shell ---------- */
 #root{min-height:100vh}

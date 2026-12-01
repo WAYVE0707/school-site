@@ -1,5 +1,4 @@
 import { site } from '../content'
-import Mock from './Mock'
 import Metrics from './Metrics'
 
 export default function Hero() {
@@ -11,7 +10,9 @@ export default function Hero() {
           <b>{site.badge.label}</b> {site.badge.text}
         </span>
         <h1>
-          Учим <span className="grad">делать</span>,<br />а не&nbsp;слушать лекции
+          {site.title.split('|')[0]}
+          <br />
+          <span className="grad">{site.title.split('|')[1]}</span>
         </h1>
         <p className="sub">{site.lead}</p>
         <div className="hero-actions">
@@ -30,7 +31,13 @@ export default function Hero() {
             </span>
           ))}
         </p>
-        <Mock />
+        <div className="mock">
+          <img
+            className="poster-img"
+            src={`${import.meta.env.BASE_URL}poster.jpg`}
+            alt="ЖИВА — живая встреча 2 декабря, Анапа, Варваровка"
+          />
+        </div>
       </div>
       <Metrics />
     </header>

@@ -4,8 +4,8 @@ export default function Method() {
   return (
     <section className="dark-sec" id="how">
       <div className="wrap">
-        <span className="mono">Методика</span>
-        <h2>Четыре шага, которые не дают бросить на середине</h2>
+        <span className="mono">Как проходит</span>
+        <h2>Что будет, если придёте</h2>
         <div className="steps">
           {method.map((m) => (
             <div className="step" key={m.step}>

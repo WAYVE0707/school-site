@@ -24,7 +24,7 @@ export default function Events() {
                 ))}
               </div>
             </div>
-            <a className="btn btn-ghost" href="#">
+            <a className="btn btn-ghost" href={e.href ?? '#'}>
               {e.cta}
             </a>
           </article>

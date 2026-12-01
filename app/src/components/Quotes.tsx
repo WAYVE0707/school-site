@@ -5,8 +5,8 @@ export default function Quotes() {
     <section className="wrap">
       <div className="sec-head">
         <span className="mono">Отзывы</span>
-        <h2>Что говорят ученики</h2>
-        <p>Отзывы появятся после первых потоков — здесь показан формат блока.</p>
+        <h2>Что говорят участники</h2>
+        <p>Отзывы появятся после первых встреч — здесь показан формат блока.</p>
       </div>
       <div className="quotes">
         {quotes.map((q) => (

@@ -6,7 +6,7 @@ export default function Cta() {
       <div className="cta">
         <h2>{cta.title}</h2>
         <p>{cta.text}</p>
-        <a className="btn btn-primary" href="#">
+        <a className="btn btn-primary" href={cta.href ?? '#'}>
           {cta.button}
         </a>
       </div>
