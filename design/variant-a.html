@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Школа — вариант A · тёплая редакция</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --parchment:#f5f4ed; --ivory:#faf9f5; --sand:#e8e6dc;
+  --ink:#141413; --dark:#30302e;
+  --olive:#5e5d59; --stone:#87867f; --silver:#b0aea5;
+  --terra:#c96442; --coral:#d97757;
+  --border:#f0eee6; --border2:#e8e6dc;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--parchment);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;margin:0}
+.overline{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--stone)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:rgba(245,244,237,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border2)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--terra);position:relative}
+.brand-mark::after{content:"";position:absolute;inset:7px;border-radius:2px;border:1.5px solid var(--parchment)}
+.brand b{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.2px}
+.brand small{display:block;font-size:10px;letter-spacing:.4px;color:var(--stone);text-transform:uppercase;margin-top:-2px}
+.links{display:flex;gap:28px;font-size:15px;color:var(--olive)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;font-size:15px;font-weight:500;border:1px solid transparent;cursor:pointer;transition:.18s}
+.btn-terra{background:var(--terra);color:var(--ivory);box-shadow:0 0 0 1px var(--terra)}
+.btn-terra:hover{background:#b9563a;box-shadow:0 0 0 1px #b9563a,0 6px 20px rgba(201,100,66,.28)}
+.btn-sand{background:var(--sand);color:#4d4c48;box-shadow:0 0 0 1px #d1cfc5}
+.btn-sand:hover{background:#e0ded2}
+.btn-dark{background:var(--ink);color:var(--ivory)}
+.btn-dark:hover{background:var(--dark)}
+@media(max-width:900px){.links{display:none}}
+
+/* hero */
+.hero{padding:88px 0 64px;text-align:center}
+.hero .overline{display:block;margin-bottom:22px}
+.hero h1{font-size:clamp(38px,6.2vw,64px);line-height:1.1;letter-spacing:-.5px;max-width:19ch;margin:0 auto 22px}
+.hero h1 i{font-style:italic;color:var(--terra)}
+.hero p{max-width:56ch;margin:0 auto 30px;font-size:20px;color:var(--olive)}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:46px}
+.hero-meta{display:flex;justify-content:center;gap:38px;flex-wrap:wrap;color:var(--stone);font-size:14px}
+.hero-meta b{display:block;font-family:var(--serif);font-size:26px;color:var(--ink);font-weight:500}
+
+/* section */
+section{padding:76px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(28px,3.6vw,42px);line-height:1.2;max-width:22ch}
+.sec-head p{max-width:44ch;color:var(--olive);margin:0;font-size:16px}
+
+/* courses */
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.course{background:var(--ivory);border:1px solid var(--border);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:.2s;box-shadow:0 4px 24px rgba(0,0,0,.04)}
+.course:hover{transform:translateY(-3px);box-shadow:0 10px 34px rgba(0,0,0,.07)}
+.course .tag{align-self:flex-start;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--terra);border:1px solid #e7c9bd;background:#fbeee9;padding:4px 9px;border-radius:20px}
+.course h3{font-size:26px;line-height:1.2}
+.course p{margin:0;color:var(--olive);font-size:15.5px;flex:1}
+.course ul{margin:0;padding-left:18px;color:var(--olive);font-size:14.5px;line-height:1.7}
+.course .foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border2);padding-top:14px;margin-top:4px}
+.course .price{font-family:var(--serif);font-size:22px}
+.course .price small{display:block;font-family:var(--sans);font-size:11px;color:var(--stone);letter-spacing:.3px}
+@media(max-width:920px){.courses{grid-template-columns:1fr}}
+
+/* steps dark */
+.dark{background:var(--ink);color:var(--ivory);border-radius:28px;padding:64px 56px;margin:0 28px}
+.dark .overline{color:var(--silver)}
+.dark h2{color:var(--ivory);font-size:clamp(28px,3.4vw,40px);margin:14px 0 40px;max-width:24ch}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{border-top:1px solid #3d3d3a;padding-top:18px}
+.step b{font-size:12px;letter-spacing:.6px;color:var(--coral);text-transform:uppercase}
+.step h4{font-size:21px;margin:12px 0 8px;color:var(--ivory)}
+.step p{margin:0;color:var(--silver);font-size:14.5px;line-height:1.6}
+@media(max-width:920px){.dark{padding:40px 26px;border-radius:22px;margin:0 16px}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* events */
+.events{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.event{display:grid;grid-template-columns:104px 1fr;gap:20px;background:var(--ivory);border:1px solid var(--border);border-radius:16px;padding:22px}
+.date{background:var(--sand);border-radius:12px;text-align:center;padding:14px 6px;height:fit-content}
+.date b{display:block;font-family:var(--serif);font-size:30px;line-height:1}
+.date span{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--olive)}
+.event h4{font-size:21px;margin-bottom:6px}
+.event p{margin:0 0 12px;color:var(--olive);font-size:14.5px}
+.event .meta{display:flex;gap:14px;font-size:13px;color:var(--stone);flex-wrap:wrap}
+@media(max-width:820px){.events{grid-template-columns:1fr}}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.quote{background:var(--ivory);border:1px solid var(--border);border-radius:16px;padding:28px}
+.quote p{font-family:var(--serif);font-size:20px;line-height:1.5;margin:0 0 18px}
+.quote .who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--stone)}
+.ava{width:34px;height:34px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-family:var(--serif);color:var(--olive)}
+@media(max-width:820px){.quotes{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--border2);padding:20px 0}
+.faq summary{font-family:var(--serif);font-size:21px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--terra);font-family:var(--sans)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:14px 0 0;color:var(--olive);font-size:16px}
+
+/* cta */
+.cta{background:var(--sand);border-radius:28px;padding:60px 56px;margin:0 28px;text-align:center}
+.cta h2{font-size:clamp(28px,3.8vw,44px);max-width:24ch;margin:0 auto 16px}
+.cta p{color:var(--olive);max-width:52ch;margin:0 auto 26px}
+@media(max-width:820px){.cta{padding:40px 24px;border-radius:22px;margin:0 16px}}
+
+footer{padding:56px 0 40px;border-top:1px solid var(--border2);margin-top:76px}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px}
+.foot h5{font-family:var(--sans);font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--stone);margin:0 0 12px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--olive)}
+.foot .bottom{margin-top:36px;padding-top:18px;border-top:1px solid var(--border2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--stone)}
+@media(max-width:820px){.foot{grid-template-columns:1fr}}
+@media(max-width:820px){.demo-note{display:none}}
+.demo-note{position:fixed;right:14px;bottom:14px;background:var(--ivory);border:1px solid var(--border2);color:var(--stone);font-size:11.5px;padding:7px 12px;border-radius:20px;box-shadow:0 4px 18px rgba(0,0,0,.08);z-index:60}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#">
+      <span class="brand-mark"></span>
+      <span><b>Школа</b><small>онлайн · практика</small></span>
+    </a>
+    <div class="links">
+      <a href="#courses">Курсы</a>
+      <a href="#how">Как учимся</a>
+      <a href="#events">Афиша</a>
+      <a href="#faq">Вопросы</a>
+    </div>
+    <a class="btn btn-dark" href="#">Войти</a>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <span class="overline">Онлайн-школа · набор открыт</span>
+  <h1>Учим <i>делать</i>, а не слушать лекции</h1>
+  <p>Короткие уроки, задания с разбором и живые встречи. Вы выходите с готовым результатом, а не с конспектом.</p>
+  <div class="hero-actions">
+    <a class="btn btn-terra" href="#courses">Выбрать курс</a>
+    <a class="btn btn-sand" href="#how">Как это устроено</a>
+  </div>
+  <div class="hero-meta">
+    <div><b>3</b>курса в программе</div>
+    <div><b>40+</b>уроков и практик</div>
+    <div><b>4</b>живых разбора в месяц</div>
+  </div>
+</header>
+
+<section id="courses" class="wrap">
+  <div class="sec-head">
+    <h2>Курсы, которые можно пройти целиком</h2>
+    <p>Каждый курс — законченный путь: от базовых вещей до результата, который можно показать.</p>
+  </div>
+  <div class="courses">
+    <article class="course">
+      <span class="tag">старт</span>
+      <h3>Базовый курс</h3>
+      <p>Для тех, кто начинает с нуля: разбираем основы, ставим руку и привычку работать системно.</p>
+      <ul><li>12 уроков по 15–20 минут</li><li>6 практических заданий</li><li>Доступ навсегда</li></ul>
+      <div class="foot">
+        <div class="price">9 900 ₽<small>единоразово</small></div>
+        <a class="btn btn-sand" href="#">Подробнее</a>
+      </div>
+    </article>
+    <article class="course">
+      <span class="tag">хит</span>
+      <h3>Продвинутый курс</h3>
+      <p>Для тех, кто уже пробовал: сложные темы, разбор ошибок и работа над своим проектом.</p>
+      <ul><li>18 уроков + 4 вебинара</li><li>Проверка домашних работ</li><li>Чат с преподавателем</li></ul>
+      <div class="foot">
+        <div class="price">19 900 ₽<small>единоразово</small></div>
+        <a class="btn btn-terra" href="#">Записаться</a>
+      </div>
+    </article>
+    <article class="course">
+      <span class="tag">оффлайн</span>
+      <h3>Интенсив выходного дня</h3>
+      <p>Два дня живьём: практика в группе, разбор вашего случая и знакомство с сообществом.</p>
+      <ul><li>2 дня по 6 часов</li><li>Группа до 12 человек</li><li>Материалы и записи</li></ul>
+      <div class="foot">
+        <div class="price">14 900 ₽<small>за участие</small></div>
+        <a class="btn btn-sand" href="#">Смотреть даты</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="dark" id="how">
+  <span class="overline">Как учимся</span>
+  <h2>Четыре шага, которые не дают бросить на середине</h2>
+  <div class="steps">
+    <div class="step"><b>Шаг 01</b><h4>Смотрите урок</h4><p>15–20 минут, только суть, без воды и мотивационных отступлений.</p></div>
+    <div class="step"><b>Шаг 02</b><h4>Делаете задание</h4><p>Маленькая практика после каждого урока — руками, а не тестом.</p></div>
+    <div class="step"><b>Шаг 03</b><h4>Получаете разбор</h4><p>Преподаватель смотрит работу и говорит, что исправить. Без оценки «молодец».</p></div>
+    <div class="step"><b>Шаг 04</b><h4>Собираете проект</h4><p>К концу курса у вас готовый результат, который не стыдно показать.</p></div>
+  </div>
+</div>
+
+<section id="events" class="wrap">
+  <div class="sec-head">
+    <h2>Живые встречи и интенсивы</h2>
+    <p>Оффлайн-формат для тех, кому нужна практика рядом с преподавателем и живая группа.</p>
+  </div>
+  <div class="events">
+    <article class="event">
+      <div class="date"><b>14</b><span>дек</span></div>
+      <div>
+        <h4>Интенсив выходного дня</h4>
+        <p>Полный день практики: разбираем кейсы, работаем в группах, отвечаем на вопросы.</p>
+        <div class="meta"><span>📍 Анапа</span><span>👥 осталось 5 мест</span><span>🕘 10:00–18:00</span></div>
+      </div>
+    </article>
+    <article class="event">
+      <div class="date"><b>21</b><span>дек</span></div>
+      <div>
+        <h4>Открытый разбор работ</h4>
+        <p>Бесплатная встреча: смотрим работы учеников и разбираем типичные ошибки.</p>
+        <div class="meta"><span>📍 Онлайн</span><span>👥 без ограничений</span><span>🕘 19:00</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head">
+    <h2>Что говорят ученики</h2>
+    <p>Отзывы появятся после первых потоков — здесь пока показан формат блока.</p>
+  </div>
+  <div class="quotes">
+    <article class="quote">
+      <p>«Впервые дошла до конца курса. Задания маленькие, поэтому не бросаешь на третьем уроке».</p>
+      <div class="who"><span class="ava">А</span> Анна, первый поток</div>
+    </article>
+    <article class="quote">
+      <p>«Разбор работ — то, за что я платил. Понял, где именно ошибаюсь, а не просто "переделай"».</p>
+      <div class="who"><span class="ava">М</span> Максим, продвинутый курс</div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" id="faq">
+  <div class="sec-head">
+    <h2>Частые вопросы</h2>
+  </div>
+  <div class="faq">
+    <details open><summary>Сколько времени нужно в неделю?</summary><p>2–3 часа: один-два урока и одно задание. Курс рассчитан так, чтобы его можно было совмещать с работой.</p></details>
+    <details><summary>Доступ остаётся навсегда?</summary><p>Да, к купленному курсу доступ сохраняется, включая обновления материалов.</p></details>
+    <details><summary>Можно оплатить частями?</summary><p>Да, для курсов дороже 15 000 ₽ есть рассрочка на 3 месяца без переплаты.</p></details>
+    <details><summary>Что если не подойдёт?</summary><p>Возврат в течение 14 дней, если вы прошли не больше двух уроков — условия в оферте.</p></details>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Начните с бесплатного урока</h2>
+  <p>Один урок и одно задание — чтобы понять, ваш это формат или нет. Без регистрации на почту и звонков.</p>
+  <a class="btn btn-terra" href="#">Открыть бесплатный урок</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#"><span class="brand-mark"></span><span><b>Школа</b><small>онлайн · практика</small></span></a>
+        <p style="color:var(--olive);font-size:14.5px;max-width:34ch;margin:14px 0 0">Практические курсы с разбором работ и живыми встречами.</p>
+      </div>
+      <div>
+        <h5>Курсы</h5>
+        <ul><li><a href="#courses">Базовый</a></li><li><a href="#courses">Продвинутый</a></li><li><a href="#courses">Интенсив</a></li><li><a href="#events">Афиша</a></li></ul>
+      </div>
+      <div>
+        <h5>Документы</h5>
+        <ul><li><a href="#">Оферта</a></li><li><a href="#">Политика конфиденциальности</a></li><li><a href="#">Обработка персональных данных</a></li><li><a href="#">Контакты</a></li></ul>
+      </div>
+    </div>
+    <div class="bottom"><span>© 2026 Школа</span><span>Вариант A · тёплая редакция (референс Claude)</span></div>
+  </div>
+</footer>
+
+<div class="demo-note">Демо-контент: тексты и цены — заглушки</div>
+</body>
+</html>
