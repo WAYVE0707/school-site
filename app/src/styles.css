@@ -238,3 +238,11 @@ footer{border-top:1px solid var(--border);padding:56px 0 40px;margin-top:84px;ba
 
 /* ---------- app shell ---------- */
 #root{min-height:100vh}
+
+/* ---------- мобильные кнопки: одинаковая ширина и удобная тач-зона ---------- */
+@media(max-width:560px){
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%;padding:13px 20px}
+  .nav-cta .btn{min-height:44px;padding:10px 14px}
+  .hero-note{font-size:12.5px;color:#5b6b80}
+}
