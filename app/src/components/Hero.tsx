@@ -10,7 +10,7 @@ export default function Hero() {
           <b>{site.badge.label}</b> {site.badge.text}
         </span>
         <h1>
-          {site.title.split('|')[0]}
+          {site.title.split('|')[0]}{' '}
           <br />
           <span className="grad">{site.title.split('|')[1]}</span>
         </h1>
